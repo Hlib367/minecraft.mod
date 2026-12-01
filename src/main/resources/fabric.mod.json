@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "mod_minecraft",
+	"version": "${version}",
+	"name": "Mod Minecraft",
+	"description": "A Minecraft mod for 1.21.11+ (Fabric).",
+	"authors": [],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.modminecraft.ModMinecraft"
+		],
+		"client": [
+			"com.example.modminecraft.client.ModMinecraftClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"fabric-api": "*",
+		"minecraft": "~1.21.11",
+		"java": ">=21"
+	}
+}
