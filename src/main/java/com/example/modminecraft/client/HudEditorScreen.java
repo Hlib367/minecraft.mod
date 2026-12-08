@@ -3,8 +3,11 @@ package com.example.modminecraft.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
@@ -33,8 +36,10 @@ public class HudEditorScreen extends Screen {
 				continue;
 			}
 			List<String> lines = HudElements.cached(element);
+			List<Identifier> icons = HudElements.cachedIcons(element);
 			float scale = HudConfig.scale(element.id());
-			HudPlusClient.drawLines(context, lines.isEmpty() ? List.of(element.id()) : lines, pos[0], pos[1], scale);
+			HudPlusClient.drawLines(context, lines.isEmpty() ? List.of(element.id()) : lines, icons,
+					pos[0], pos[1], scale);
 
 			int[] box = bounds(element, pos, lines, scale);
 			context.renderOutline(box[0], box[1], box[2], box[3], 0xFF55FFFF);
@@ -43,6 +48,10 @@ public class HudEditorScreen extends Screen {
 		context.drawCenteredString(this.font,
 				"Drag to move. Scroll over an element to resize. Press Esc to save.",
 				this.width / 2, 4, 0xFFFFFFFF);
+		context.drawCenteredString(this.font,
+				"[ ] opacity " + HudConfig.opacity() + "   T theme: " + HudConfig.themeName()
+						+ "   L low performance: " + (HudConfig.lowPerformance() ? "on" : "off"),
+				this.width / 2, 14, 0xFFFFFFFF);
 	}
 
 	@Override
@@ -86,6 +95,20 @@ public class HudEditorScreen extends Screen {
 			return true;
 		}
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+	}
+
+	@Override
+	public boolean keyPressed(KeyEvent event) {
+		switch (event.input()) {
+			case GLFW.GLFW_KEY_LEFT_BRACKET -> HudConfig.changeOpacity(-HudConfig.OPACITY_STEP);
+			case GLFW.GLFW_KEY_RIGHT_BRACKET -> HudConfig.changeOpacity(HudConfig.OPACITY_STEP);
+			case GLFW.GLFW_KEY_T -> HudConfig.cycleTheme();
+			case GLFW.GLFW_KEY_L -> HudConfig.toggleLowPerformance();
+			default -> {
+				return super.keyPressed(event);
+			}
+		}
+		return true;
 	}
 
 	@Override

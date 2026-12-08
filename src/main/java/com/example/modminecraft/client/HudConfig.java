@@ -22,6 +22,11 @@ public final class HudConfig {
 	public static final int MIN_SCALE = 50;
 	public static final int MAX_SCALE = 200;
 	public static final int DEFAULT_SCALE = 100;
+	public static final int OPACITY_STEP = 20;
+
+	public static final String[] THEME_NAMES = {"Dark", "Light", "Blue"};
+	private static final int[] THEME_BACKGROUND = {0x000000, 0xFFFFFF, 0x1E3A5F};
+	private static final int[] THEME_TEXT = {0xFFFFFF, 0x000000, 0xFFFFFF};
 
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("mod_minecraft_hud.json");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -29,6 +34,7 @@ public final class HudConfig {
 	private static final class Data {
 		boolean low_performance = false;
 		int opacity = DEFAULT_OPACITY;
+		int theme = 0;
 		Map<String, int[]> elements = new HashMap<>();
 	}
 
@@ -50,6 +56,7 @@ public final class HudConfig {
 			if (saved != null) {
 				data.low_performance = saved.low_performance;
 				data.opacity = saved.opacity;
+				data.theme = saved.theme;
 				if (saved.elements != null) {
 					for (Map.Entry<String, int[]> entry : saved.elements.entrySet()) {
 						int[] value = entry.getValue();
@@ -103,6 +110,34 @@ public final class HudConfig {
 
 	public static boolean lowPerformance() {
 		return data.low_performance;
+	}
+
+	public static void toggleLowPerformance() {
+		data.low_performance = !data.low_performance;
+	}
+
+	public static void changeOpacity(int delta) {
+		data.opacity = Math.max(0, Math.min(255, data.opacity + delta));
+	}
+
+	public static void cycleTheme() {
+		data.theme = (data.theme + 1) % THEME_NAMES.length;
+	}
+
+	public static String themeName() {
+		return THEME_NAMES[theme()];
+	}
+
+	public static int backgroundRgb() {
+		return THEME_BACKGROUND[theme()];
+	}
+
+	public static int textRgb() {
+		return THEME_TEXT[theme()];
+	}
+
+	private static int theme() {
+		return Math.floorMod(data.theme, THEME_NAMES.length);
 	}
 
 	private static int clampScale(int percent) {

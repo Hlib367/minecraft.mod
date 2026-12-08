@@ -1,6 +1,8 @@
 package com.example.modminecraft.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
@@ -14,7 +16,11 @@ import java.util.function.Supplier;
 
 /** Every HUD+ element: its id, default position, and the text lines it shows. */
 public final class HudElements {
-	public record Element(String id, int defaultX, int defaultY, Supplier<List<String>> lines) {
+	public record Element(String id, int defaultX, int defaultY,
+			Supplier<List<String>> lines, Supplier<List<Identifier>> icons) {
+		public Element(String id, int defaultX, int defaultY, Supplier<List<String>> lines) {
+			this(id, defaultX, defaultY, lines, () -> List.of());
+		}
 	}
 
 	public static final List<Element> ALL = List.of(
@@ -29,10 +35,11 @@ public final class HudElements {
 			new Element("keystrokes", 4, 84, HudElements::keystrokes),
 			new Element("armor", 4, 124, HudElements::armor),
 			new Element("held_durability", 4, 184, HudElements::heldDurability),
-			new Element("effects", 4, 194, HudElements::effects),
+			new Element("effects", 4, 194, HudElements::effects, HudElements::effectIcons),
 			new Element("counters", 4, 224, HudElements::counters));
 
 	private static final Map<String, List<String>> CACHE = new HashMap<>();
+	private static final Map<String, List<Identifier>> ICON_CACHE = new HashMap<>();
 	private static int tickCounter = 0;
 
 	private HudElements() {
@@ -46,12 +53,18 @@ public final class HudElements {
 		}
 		for (Element element : ALL) {
 			CACHE.put(element.id(), element.lines().get());
+			ICON_CACHE.put(element.id(), element.icons().get());
 		}
 	}
 
 	/** Last text built for an element; empty until the first refresh. */
 	public static List<String> cached(Element element) {
 		return CACHE.getOrDefault(element.id(), List.of());
+	}
+
+	/** Icons matching the cached lines, one per line; empty if the element has none. */
+	public static List<Identifier> cachedIcons(Element element) {
+		return ICON_CACHE.getOrDefault(element.id(), List.of());
 	}
 
 	private static List<String> ping() {
@@ -157,6 +170,16 @@ public final class HudElements {
 				effect.getEffect().value().getDisplayName().getString()
 						+ " " + (effect.getDuration() / 20) + "s"));
 		return lines;
+	}
+
+	private static List<Identifier> effectIcons() {
+		Minecraft client = Minecraft.getInstance();
+		if (client.player == null) {
+			return List.of();
+		}
+		List<Identifier> icons = new ArrayList<>();
+		client.player.getActiveEffects().forEach(effect -> icons.add(Gui.getMobEffectSprite(effect.getEffect())));
+		return icons;
 	}
 
 	private static List<String> counters() {
