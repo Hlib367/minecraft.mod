@@ -87,6 +87,30 @@ If Fullbright does nothing, the game log will not show an error by design. Tell 
 - **Keys don't respond:** check *Options → Controls* for conflicts with G, Right Shift, `[`, `]`, `T` or `L`.
 - **HUD settings reset:** the saved layout is in `config\mod_minecraft_hud.json` inside the instance folder.
 
+## Getting help from an AI when a check fails
+
+Free AI tools can help, but they can't run the game, so they may suggest changes that don't fit this project. Use the steps below.
+
+**Collect before you ask:**
+- The step number from the test algorithm that failed, and what you saw.
+- The first lines of `logs\latest.log` (in the instance folder) that mention `Exception` or `mod_minecraft`.
+- Your versions: Minecraft 1.21.11, Fabric Loader 0.20.1, Fabric API 0.141.6+1.21.11, Java 21, and your launcher's name.
+
+**Ask like this:**
+
+> I'm running a Fabric mod for Minecraft 1.21.11 on Java 21. Step [N] of my test failed. Here is the log: [paste]. What is the likely cause, and how do I fix it?
+
+**Privacy:** the log contains your Windows username and folder paths. Remove them before pasting. Never share your Minecraft or Microsoft login details.
+
+**Quick fixes for common problems:**
+- **Game starts without the mod:** check that the mod jar is directly in `mods`, not in a subfolder, and that Fabric API is there too.
+- **"Incompatible" or "requires" errors:** the instance must be Minecraft 1.21.11 with Fabric, and Fabric API must be the 1.21.11 version.
+- **Wrong Java:** use Java 21 for the instance. The launcher's instance settings let you choose it.
+- **Keys don't respond:** check *Options → Controls* for conflicts with G, Right Shift, `[`, `]`, `T` or `L`.
+- **Fullbright does nothing:** the mod is designed to stay silent if its hook doesn't match, so there is no error to find. Send the test result to the project author.
+
+If an AI suggests a code change, bring the suggestion and the log back to the project chat, so it can be checked against the code before it's applied.
+
 ## Notes
 
 - The mod needs Fabric API. Without it, the game will refuse to start the mod.
