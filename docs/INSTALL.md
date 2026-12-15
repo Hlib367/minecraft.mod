@@ -2,6 +2,30 @@
 
 This guide is for Minecraft **Java Edition 1.21.11** with the **Fabric** loader.
 
+## Test algorithm (follow in order)
+
+Each step has a check. If a check fails, stop and go to "If something goes wrong" below.
+
+1. **Get the jar.** Clone the repo or copy `mod_minecraft-1.0.0.jar`.
+   Check: the file exists and is larger than 10 KB.
+2. **Install a launcher** (Prism or Modrinth App) and sign in with your Minecraft account.
+   Check: the launcher shows your account name.
+3. **Create an instance:** Minecraft 1.21.11, Fabric loader, Java 21.
+   Check: the instance is listed as "1.21.11" with "Fabric".
+4. **Add the mods:** put Fabric API and `mod_minecraft-1.0.0.jar` directly in the `mods` folder.
+   Check: both appear in the instance's mod list and are enabled.
+5. **Start the game** and create a single-player world with **Allow Cheats** on.
+   Check: the title screen loads and the world opens without a crash window.
+6. **HUD:** look at the top-left corner.
+   Check: FPS, ping, coordinates, biome and time are visible.
+7. **Editor:** press Right Shift, drag one element, scroll over it to resize, press Esc, then reopen with Right Shift.
+   Check: the element stays where you put it and at the new size.
+8. **Potion icon:** type `/effect give @s minecraft:speed 60` in chat.
+   Check: a Speed icon with a timer appears in the effects list.
+9. **Fullbright:** go into a dark cave (or wait until night outside). Press G, then G again.
+   Check: with G on, dark areas become visible; with G off, they go back to dark.
+10. **Report:** if any check failed, open `logs\latest.log` in the instance folder and send the lines that mention `Exception` or `mod_minecraft`.
+
 ## What you need
 
 - A Minecraft Java Edition account that owns the game (the same one you use with the official launcher).
