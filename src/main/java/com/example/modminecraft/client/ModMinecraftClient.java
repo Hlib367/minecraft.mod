@@ -6,5 +6,6 @@ public class ModMinecraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		HudPlusClient.register();
+		FullbrightState.register();
 	}
 }

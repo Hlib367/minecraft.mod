@@ -15,6 +15,12 @@
 			"com.example.modminecraft.client.ModMinecraftClient"
 		]
 	},
+	"mixins": [
+		{
+			"config": "mod_minecraft.client.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"fabric-api": "*",
